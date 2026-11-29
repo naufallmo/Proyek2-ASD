@@ -37,36 +37,37 @@ public class CourseGraph {
         return true;
     }
 
-    public MyList<String> findRootCauses(String kode, MyMap<String, Boolean> lulus) {
-        MyList<String> hasil = new MyList<String>();
-        if (prereqsSatisfied(kode, lulus)) {
-            return hasil; // tidak ditolak karena prasyarat
-        }
+    public MyList<String> findMissing(String kode, MyMap<String, Boolean> lulus) {
+        MyList<String> belum = new MyList<String>();
         MyMap<String, Boolean> visited = new MyMap<String, Boolean>();
         visited.put(kode, true);
-        dfs(kode, lulus, visited, hasil);
-        return hasil;
+        dfs(kode, lulus, visited, belum);
+        return belum;
     }
 
     private void dfs(String kode, MyMap<String, Boolean> lulus,
-                     MyMap<String, Boolean> visited, MyList<String> hasil) {
+                     MyMap<String, Boolean> visited, MyList<String> belum) {
         MyList<String> daftar = getPrereqs(kode);
-        boolean adaBelumLulus = false;
-
         for (int i = 0; i < daftar.size(); i++) {
             String p = daftar.get(i);
-            if (lulus.containsKey(p)) {
-                continue; // sudah lulus, tidak perlu ditelusuri
+            if (lulus.containsKey(p) || visited.containsKey(p)) {
+                continue; 
             }
-            adaBelumLulus = true;
-            if (!visited.containsKey(p)) {
-                visited.put(p, true);
-                dfs(p, lulus, visited, hasil); // telusuri ke belakang
-            }
+            visited.put(p, true);
+            dfs(p, lulus, visited, belum); 
+            belum.add(p);                  
         }
+    }
 
-        if (!adaBelumLulus && !hasil.contains(kode)) {
-            hasil.add(kode);
+    public String alasan(String kode, MyMap<String, Boolean> lulus) {
+        MyList<String> belum = findMissing(kode, lulus);
+        String s = kode + ": belum lulus ";
+        for (int i = 0; i < belum.size(); i++) {
+            s += belum.get(i);
+            if (i < belum.size() - 1) {
+                s += ", ";
+            }
         }
+        return s;
     }
 }
