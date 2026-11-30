@@ -1,12 +1,18 @@
 public class CourseGraph {
     private MyMap<String, Course> courses = new MyMap<>();
     private MyMap<String, MyList<String>> prereqs = new MyMap<>();
+    private MyList<Course> daftarMk = new MyList<>();
 
     public void addCourse(Course c) {
         courses.put(c.getKode(), c);
+        daftarMk.add(c);
         if (!prereqs.containsKey(c.getKode())) {
             prereqs.put(c.getKode(), new MyList<String>());
         }
+    }
+
+    public MyList<Course> getAllCourses() {
+        return daftarMk;
     }
 
     public void addPrereq(String prasyarat, String mk) {
