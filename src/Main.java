@@ -53,7 +53,6 @@ public class Main {
             System.out.println(belum.get(i));
         }
         System.out.println();
-        System.out.println("Persyaratan khusus : Skripsi hanya bisa diambil setelah semua MK wajib diambil");
     }
 
     static boolean semuaWajibLulus(MyList<Course> semua, MyMap<String, Boolean> lulus) {
